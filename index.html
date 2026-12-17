@@ -1,1 +1,17 @@
+// اطلاعات ورود پنل
+const PANEL_USER = "ARXONLEADER";
+let password = localStorage.getItem("wg4582_pass") || "ARXON";
 
+// ورود
+function login(){
+  if (
+    document.getElementById("user").value === PANEL_USER &&
+    document.getElementById("pass").value === password
+  ) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    render();
+  } else {
+    toast("نام کاربری یا رمز عبور اشتباه است");
+  }
+}
